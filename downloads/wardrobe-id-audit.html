@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>衣柜编号核对工具 · 奇迹暖暖在线配装器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #312b3b;
+      background: #faf8fc;
+      font: 1rem/1.75 system-ui, sans-serif;
+    }
+    main { max-width: 48rem; margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.25; margin: 0 0 1rem; }
+    dl { margin: 1.5rem 0; }
+    dt { font-weight: 650; }
+    dd { margin: 0.2rem 0 1rem; }
+    details {
+      margin: 1.5rem 0;
+      padding: 0.8rem 1rem;
+      border: 1px solid #ded8e5;
+      border-radius: 0.5rem;
+      background: white;
+      overflow-wrap: anywhere;
+    }
+    summary { cursor: pointer; color: #623697; font-weight: 600; }
+    details h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+    ol { padding-inline-start: 1.6rem; }
+    li + li { margin-top: 0.6rem; }
+    code { font-size: 0.92em; }
+    pre { padding: 0.8rem; background: #f5f2f8; white-space: pre-wrap; }
+    .download {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 0.5rem;
+      color: white;
+      background: #6939a9;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .download:hover { background: #532b89; }
+    :focus-visible { outline: 3px solid #7645af; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>衣柜编号核对工具</h1>
+    <p>按分类核对《奇迹暖暖》衣柜中已获得的服装编号，检查漏号和重复项。导出清单时会保留编号开头的零。</p>
+    <dl>
+      <dt>整理已有清单</dt>
+      <dd>每个分类准备一个 TXT 文件，用 Python 3 即可统计和导出。</dd>
+      <dt>从 iPhone 采集编号</dt>
+      <dd>需要 Mac、已连接的 iPhone 镜像、Swift 编译器、Python 3.9 或更高版本，以及 opencv-python 和 numpy。采集时需要屏幕录制和辅助功能权限。</dd>
+    </dl>
+    <details>
+      <summary>查看完整使用说明（SKILL.md）</summary>
+<p>按用户指定的分类和口径工作。清点已有 TXT 直接用 audit.py。需要新采集时从当次衣柜界面取目标数，保留截图，最后按分类汇总。脚本路径相对于本 SKILL.md；在会话中先把 S 设为本目录的绝对路径，把 RUN 设为本次输出目录的绝对路径。</p>
+<h3 id="section">统计已有清单</h3>
+<p>运行 <code>python3 &quot;$S/scripts/audit.py&quot; &quot;$目录&quot;</code>。输入为每分类一个、以单个空格分隔的 TXT。可传 <code>--targets 目标.json</code>（分类名对应当次目标数量）。报告条目数、分类内数值唯一数、缺失文件和目标差值。保留原始编号以核对 211/0211 一类冲突。跨分类允许同号。项目已有的 pairs.json 包含物品名及视频时间时，可按时间回看原帧。</p>
+<h3 id="section-1">从镜像采集</h3>
+<p>采集环境为 macOS、已连接的 iPhone 镜像、Swift 编译器、Python 3.9+、opencv-python 和 numpy。需要屏幕录制与辅助功能权限。首次调用时从随包 Swift 源码在本机编译鼠标和 Vision 工具。离线统计及导出只需 Python 标准库。</p>
+<ol>
+<li>打开衣柜，仅勾选「已获得」，露出完整分类栏和列表。确认首个待采分类在顶部。记录当次各分类表头数量；采全部时记下「总收集」分子。新建一批运行目录，每类用独立子目录。镜像窗口在运行中保持位置和尺寸稳定。</li>
+<li>从全屏截图校准。默认参考布局为 2940 × 1912 的 Retina 全屏截图，物品区从 (2280, 406) 开始，宽 540、高 1212 像素。对照双列卡片、首排编号、末排位置，使用 capture.py 的 <code>--left</code>、<code>--top</code>、<code>--width</code> 和 <code>--retina</code> 修正坐标。left、top、width 用截图像素，retina 为截图像素与鼠标坐标点的比例。识别器按比例还原参考布局，适用于同款双列卡片。仅平移或等比缩放可以这样校准；若界面改版，先检查卡片定位和编号裁剪。</li>
+<li>每类运行下面的命令。先检查第一类的 start.jpg，确认类别、筛选和列表顶部；继续下一类前检查 header.png。捕获失败时保留该目录，回到该类顶部，在新的批次目录重采该类，再把已验证的分类目录汇总到同一批次。</li>
+</ol>
+<pre><code class="language-bash">python3 &quot;$S/scripts/capture.py&quot; &quot;$RUN&quot; 发型
+python3 &quot;$S/scripts/read_ids.py&quot; &quot;$RUN/发型&quot;
+</code></pre>
+<p>capture.py 滑动到连续两次静止，保存列表截图、表头和页间位移。read_ids.py 用重叠行的左右编号拼页，独立比较数字字形和 Vision 的读数。它把原始候选写入 read.json，行的截图编号及纵坐标写入 rows.json。页间无法对应、行数与目标不符时检查原页，不按目标数截断候选，也不按连续性补号。</p>
+<h3 id="section-2">复核与导出</h3>
+<p>查看每个分类的 review0.png、review1.png 等待核图。图下标签是位置和候选编号。名称贴近编号时尤其注意多读的一位；遇到前导零、缺位、逆序或重复，放大对应 JPG 看所属物品。将逐项确认的结果按位置写到该分类的 decisions.json，例如 <code>{&quot;9&quot;:&quot;030&quot;,&quot;382&quot;:&quot;937&quot;}</code>。候选本来正确也要对待核项明确记录。图像仍不清楚时保留为待核，不猜测。分类末尾可能确实逆序，核对原图后按数值排序输出。</p>
+<pre><code class="language-bash"># 单类试跑。输出路径须为新文件。
+python3 &quot;$S/scripts/export.py&quot; &quot;$RUN&quot; &quot;$RUN/发型清单.txt&quot; --categories 发型
+# 全部十类。TOTAL 取自本次界面；英文逗号使用 comma，空格使用 space。
+python3 &quot;$S/scripts/export.py&quot; &quot;$RUN&quot; &quot;$RUN/已获得编号清单.txt&quot; --total &quot;$TOTAL&quot; --separator comma
+</code></pre>
+<p>导出会校验待核项、分类目标、编号唯一性与指定合计，保留编号前导零。只将通过核对的结果交付。文件计数吻合只能说明数量一致。若可核对的源图或分类不足，在报告中说明范围。</p>
+    </details>
+    <a class="download" href="wardrobe-id-audit.zip" download>下载工具包（ZIP，462 KiB）</a>
+  </main>
+</body>
+</html>

@@ -2,16 +2,17 @@
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  padding: 0 24px;
+  padding: 8px 24px;
   border-bottom: 1px solid #f0f0f0;
-  height: 56px;
+  min-height: 56px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 6px 16px;
   box-sizing: border-box;
 }
 
-.app-header-history-btn.ant-btn {
+.app-header-action.ant-btn {
   border-radius: 20px !important;
   font-size: 12px !important;
   color: rgba(0, 0, 0, 0.45) !important;
@@ -19,7 +20,7 @@
   box-shadow: none !important;
 }
 @media (hover: hover) and (pointer: fine) {
-  .app-header-history-btn.ant-btn:hover {
+  .app-header-action.ant-btn:hover {
     color: #7c3aed !important;
     border-color: rgba(124, 58, 237, 0.35) !important;
   }
