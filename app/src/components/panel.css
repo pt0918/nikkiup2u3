@@ -953,7 +953,8 @@ button.fp-qf-tag.fp-qf-tag--misc.fp-qf-tag--active {
   align-items: center;
   gap: 8px;
 }
-.sc-btn-refresh.ant-btn {
+.sc-btn-refresh.ant-btn,
+.app-header-organize.ant-btn {
   height: 28px !important;
   padding: 0 12px !important;
   border-radius: 20px !important;
@@ -981,8 +982,9 @@ button.fp-qf-tag.fp-qf-tag--misc.fp-qf-tag--active {
 }
 /* 仅真实鼠标悬停生效，避免移动端点击后 hover 样式残留 */
 @media (hover: hover) and (pointer: fine) {
-  .sc-btn-refresh.ant-btn:hover {
-    color: var(--fp-primary) !important;
+  .sc-btn-refresh.ant-btn:hover,
+  .app-header-organize.ant-btn:hover {
+    color: var(--fp-primary, #7c3aed) !important;
     background: rgba(124, 58, 237, 0.18) !important;
     border-color: rgba(124, 58, 237, 0.4) !important;
   }

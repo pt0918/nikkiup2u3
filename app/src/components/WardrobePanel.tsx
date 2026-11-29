@@ -172,7 +172,11 @@ const WardrobePanel: React.FC<WardrobePanelProps> = ({ onRefresh }) => {
         <Text style={{ fontSize: 13 }}>
           我拥有的服装（复制文本框内容以备份衣橱）
         </Text>
+        <Text id="wardrobe-backup-note" type="secondary" style={{ fontSize: 13 }}>
+          仅当前设备有效，换设备记得重新备份
+        </Text>
         <TextArea
+          aria-describedby="wardrobe-backup-note"
           rows={6}
           value={myClothes}
           onChange={(e) => setMyClothes(e.target.value)}

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { Typography, Button, Modal, Tabs, Space } from 'antd'
 import './AppHeader.css'
-import { HistoryOutlined } from '@ant-design/icons'
+import { HistoryOutlined, SkinOutlined } from '@ant-design/icons'
 
 const { Title } = Typography
 
@@ -180,26 +180,27 @@ const AppHeader: React.FC = () => {
       <Title level={4} style={{ margin: 0 }}>
         奇迹暖暖在线配装器
       </Title>
-      <Button
-        size="small"
-        icon={<HistoryOutlined />}
-        className="app-header-action"
-        onClick={() => {
-          setShowHistory(false)
-          setOpen(true)
-        }}
-      >
-        更新日志
-      </Button>
-      <Button
-        size="small"
-        className="app-header-action"
-        href="/nikkiup2u3/downloads/wardrobe-id-audit.html"
-        target="_blank"
-        rel="noopener"
-      >
-        快速整理衣柜
-      </Button>
+      <div className="app-header-actions">
+        <Button
+          size="small"
+          icon={<HistoryOutlined />}
+          className="app-header-action"
+          onClick={() => {
+            setShowHistory(false)
+            setOpen(true)
+          }}
+        >
+          更新日志
+        </Button>
+        <Button
+          size="small"
+          icon={<SkinOutlined />}
+          className="app-header-organize"
+          href="/nikkiup2u3/downloads/wardrobe-id-audit.html"
+        >
+          快速整理衣柜
+        </Button>
+      </div>
 
       <Modal
         title="更新日志"

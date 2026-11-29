@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>衣柜编号核对工具 · 奇迹暖暖在线配装器</title>
+  <title>衣柜编号核对AI工具 · 奇迹暖暖在线配装器</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -13,7 +13,22 @@
       font: 1rem/1.75 system-ui, sans-serif;
     }
     main { max-width: 48rem; margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem; }
-    h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.25; margin: 0 0 1rem; }
+    .guide-heading { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 1rem; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.25; margin: 0; }
+    .back-link {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid #ded8e5;
+      border-radius: 50%;
+      background: white;
+      color: #623697;
+      font-size: 1.3rem;
+      text-decoration: none;
+    }
+    .back-link:hover { background: #f5f2f8; }
     dl { margin: 1.5rem 0; }
     dt { font-weight: 650; }
     dd { margin: 0.2rem 0 1rem; }
@@ -46,7 +61,10 @@
 </head>
 <body>
   <main>
-    <h1>衣柜编号核对工具</h1>
+    <header class="guide-heading">
+      <a class="back-link" href="../index.html" aria-label="返回配装器首页" title="返回配装器首页">←</a>
+      <h1>衣柜编号核对AI工具</h1>
+    </header>
     <p>按分类核对《奇迹暖暖》衣柜中已获得的服装编号，检查漏号和重复项。导出清单时会保留编号开头的零。</p>
     <dl>
       <dt>整理已有清单</dt>
@@ -81,5 +99,18 @@ python3 &quot;$S/scripts/export.py&quot; &quot;$RUN&quot; &quot;$RUN/已获得�
     </details>
     <a class="download" href="wardrobe-id-audit.zip" download>下载工具包（ZIP，462 KiB）</a>
   </main>
+  <script>
+    const backLink = document.querySelector('.back-link');
+    const home = new URL('../', location.href);
+    const previous = document.referrer && new URL(document.referrer);
+    if (previous && previous.origin === home.origin && history.length > 1 &&
+        (previous.pathname === home.pathname || previous.pathname === new URL(backLink.href).pathname)) {
+      backLink.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.back();
+      });
+    }
+  </script>
 </body>
 </html>
